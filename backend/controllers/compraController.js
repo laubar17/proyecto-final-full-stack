@@ -11,13 +11,16 @@ const registrarCompra = async (req, res) => {
     }
 
     // Validar los datos recibidos
-    for (const producto of productosRecibidos) {
-        if (
-            !Number.isSafeInteger(producto.id_producto) ||
-            !Number.isSafeInteger(producto.cantidad) ||
-            producto.id_producto <= 0 ||
-            producto.cantidad <= 0
-        ) {
+   for (const producto of productosRecibidos) {
+    if (
+        producto === null ||
+        typeof producto !== 'object' ||
+        Array.isArray(producto) ||
+        !Number.isSafeInteger(producto.id_producto) ||
+        !Number.isSafeInteger(producto.cantidad) ||
+        producto.id_producto <= 0 ||
+        producto.cantidad <= 0
+    ) {
             return res.status(400).json({
                 error: 'Los datos de los productos no son válidos'
             });
